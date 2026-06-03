@@ -1,0 +1,210 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #333;
+}
+
+.main-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #1e1e2f;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    box-sizing: border-box;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#card-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    flex-grow: 1;
+}
+
+#card-list li {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: #2e2e42;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center; /* Centered card numbers */
+    transition: 0.2s;
+}
+
+#card-list li:hover { background: #667eea; }
+
+.content-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column; /* Stacks container and footer */
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px 20px 20px; /* Space for footer */
+    /* flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px; */
+}
+
+.site-footer {
+    width: 100%;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 24px;
+    padding: 10px 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#play-btn { background: #28a745; color: white; }
+#stop-btn { background: #dc3545; color: white; }
+#save-btn { background: #007bff; color: white; }
+#load-btn { background: #6c757d; color: white; }
+#add-card-btn { background: #764ba2; color: white; margin-top: 10px; }
+
+#quiz-container {
+    height: 320px;
+    position: relative;
+}
+
+.card {
+    width: 300px;
+    height: 300px;
+    perspective: 1000px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.card-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.card.flipped .card-inner { transform: rotateY(180deg); }
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.card-front { background: #101b50; color: white; font-size: 1.3em; }
+.card-back { background: #667eea; color: white; transform: rotateY(180deg); }
+
+/* Centered stack container for answers */
+.stack-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertical center */
+    align-items: center;     /* Horizontal center */
+    gap: 8px;
+    width: 100%;
+    text-align: center;
+}
+
+.stack-item {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeInUp 0.4s forwards;
+    font-size: 1.1em;
+}
+
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+.input-form {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+textarea, input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+input::placeholder, 
+textarea::placeholder {
+    font-family: Geneva;
+    color: #888; 
+}
+
+.site-footer {
+    flex-shrink: 0; /* Prevents footer from squishing */
+    padding: 15px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+
+/* Sidebar scrollbar styling */
+#card-list::-webkit-scrollbar { width: 5px; }
+#card-list::-webkit-scrollbar-thumb { background: #4a4a6a; border-radius: 10px; }
+
+/* Responsive Hamburger */
+.hamburger { display: none; position: fixed; top: 15px; left: 15px; font-size: 22px; background: #1e1e2f; color: white; z-index: 2000; }
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1400; }
+
+@media(max-width:768px){
+    .sidebar { position: fixed; left: -250px; z-index: 1500; transition: 0.3s; }
+    .sidebar.active { left: 0; }
+    .overlay.active { display: block; }
+    .hamburger { display: block; }
+}

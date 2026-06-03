@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flip Card Quiz</title>
+    <link rel="stylesheet" href="quiz6.css">
+</head>
+<body>
+
+<button id="hamburger-btn" class="hamburger">☰</button>
+<div id="overlay" class="overlay"></div>
+
+<div class="main-wrapper">
+    <aside class="sidebar">
+        <h2>Cards</h2>
+        <ul id="card-list"></ul>
+    </aside>
+
+    <div class="content-wrapper">
+        <div class="container">
+            <h1>Flip Card Quiz</h1>
+
+            <div class="controls">
+                <div class="timer-control">
+                    <label>Timer (sec):</label>
+                    <input type="number" id="timer-input" value="5" min="1">
+                </div>
+
+                <button id="play-btn">▶ Play</button>
+                <button id="stop-btn" style="display:none;">■ Stop</button>
+                <button id="save-btn">💾 Save</button>
+                <button id="load-btn">📂 Load</button>
+                <input type="file" id="file-input" hidden>
+            </div>
+
+            <div id="quiz-container"></div>
+
+            <div id="timer-display" class="timer-display"></div>
+
+            <div class="input-form">
+                <input type="text" id="question-input" placeholder="Enter question">
+                <textarea id="answer-input" rows="4" placeholder="Enter answers (For enumeration answers Press ENTER to next line.)"></textarea>
+                <button id="add-card-btn">Add Card</button>
+            </div>
+        </div>
+        <footer class="site-footer">
+            GITMXRK
+        </footer>
+
+    </div>
+</div>
+
+<script src="quiz6.js"></script>
+</body>
+</html>
